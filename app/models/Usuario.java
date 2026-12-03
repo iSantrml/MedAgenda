@@ -10,13 +10,12 @@ import play.db.jpa.Model;
 @Entity
 public class Usuario extends Model {
 
-    @Required
+    @Required(message = "O nome é obrigatório")
     public String nome;
 
-    // Usado por ADMIN/ATENDENTE. Médico entra com o CRM e cliente com o CPF.
     public String login;
 
-    @Required
+    @Required(message = "A senha é obrigatória")
     public String senha;
 
     @Enumerated(EnumType.STRING)

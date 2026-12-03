@@ -13,7 +13,7 @@ public class Inicializador extends Job {
 
     @Override
     public void doJob() throws Exception {
-        if (Atendente.count() == 0) {
+        if (Atendente.count("perfil = ?1", Perfil.ADMIN) == 0) {
             Atendente admin = new Atendente();
             admin.nome = "Administrador";
             admin.login = "admin@clinica.com";
@@ -21,6 +21,16 @@ public class Inicializador extends Job {
             admin.perfil = Perfil.ADMIN;
             admin.matricula = "001";
             admin.save();
+        }
+        
+        if (Atendente.count("perfil = ?1", Perfil.ADMIN) == 0  ) {
+        	Atendente atendente = new Atendente(); 
+        	atendente.nome = "Atendente"; 
+        	atendente.login = "atendente@clinica.com"; 
+        	atendente.senha = "123"; 
+        	atendente.perfil = Perfil.ADMIN; 
+        	atendente.matricula = "002"; 
+        	atendente.save();         	
         }
 
         if (Medico.count() == 0) {
@@ -44,7 +54,7 @@ public class Inicializador extends Job {
             m3.nome = "Dr. Maria Eduarda";
             m3.senha = "123";
             m3.perfil = Perfil.MEDICO;
-            m3.especialidade = "Oftamologista";
+            m3.especialidade = "Oftalmologista";
             m3.crm = "1113-RN";
             m3.save();
 
