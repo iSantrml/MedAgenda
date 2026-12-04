@@ -23,14 +23,14 @@ public class Inicializador extends Job {
             admin.save();
         }
         
-        if (Atendente.count("perfil = ?1", Perfil.ADMIN) == 0  ) {
-        	Atendente atendente = new Atendente(); 
-        	atendente.nome = "Atendente"; 
-        	atendente.login = "atendente@clinica.com"; 
-        	atendente.senha = "123"; 
-        	atendente.perfil = Perfil.ADMIN; 
-        	atendente.matricula = "002"; 
-        	atendente.save();         	
+        if (Atendente.count("perfil = ?1", Perfil.ATENDENTE) == 0) {
+            Atendente atendente = new Atendente();
+            atendente.nome = "Atendente";
+            atendente.login = "atendente@clinica.com";
+            atendente.senha = "123";
+            atendente.perfil = Perfil.ATENDENTE;
+            atendente.matricula = "002";
+            atendente.save();
         }
 
         if (Medico.count() == 0) {

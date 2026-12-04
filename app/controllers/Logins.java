@@ -9,14 +9,25 @@ import play.mvc.Controller;
 public class Logins extends Controller {
 
     public static void form() {
-        if (session.contains("usuarioLogado")) {
-            redirecionarPorPerfil(session.get("perfilUsuario"));
+        if (session.contains("usuarioLogado") && session.contains("perfilUsuario")) {
+            String perfil = session.get("perfilUsuario");
+            if (Perfil.ADMIN.name().equals(perfil) || Perfil.ATENDENTE.name().equals(perfil)) {
+                Consultas.cadastro();
+            } else {
+                Consultas.listar(null);
+            }
         }
         render();
     }
 
     public static void logar(String login, String senha) {
         String credencial = (login != null) ? login.trim() : "";
+
+        if (credencial.isEmpty() || senha == null || senha.isEmpty()) {
+            flash.put("login", credencial);
+            flash.error("Informe o login e a senha.");
+            form();
+        }
 
         Usuario usuario = Usuario.find("login = ?1 and senha = ?2", credencial, senha).first();
         if (usuario == null) {
@@ -30,7 +41,12 @@ public class Logins extends Controller {
             session.put("usuarioLogado", usuario.id);
             session.put("usuarioNome", usuario.nome);
             session.put("perfilUsuario", usuario.perfil.name());
-            redirecionarPorPerfil(usuario.perfil.name());
+
+            if (usuario.perfil == Perfil.ADMIN || usuario.perfil == Perfil.ATENDENTE) {
+                Consultas.cadastro();
+            } else {
+                Consultas.listar(null);
+            }
         } else {
             flash.put("login", credencial);
             flash.error("Login ou senha inválidos.");
@@ -42,13 +58,5 @@ public class Logins extends Controller {
         session.clear();
         flash.success("Sessão encerrada.");
         form();
-    }
-
-    private static void redirecionarPorPerfil(String perfil) {
-        if (Perfil.ADMIN.name().equals(perfil) || Perfil.ATENDENTE.name().equals(perfil)) {
-            Consultas.cadastro();
-        } else {
-            Consultas.listar(null);
-        }
     }
 }
