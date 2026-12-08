@@ -1,6 +1,8 @@
 package controllers;
 
+import java.util.ArrayList;
 import java.util.Calendar;
+import java.util.Date;
 import java.util.List;
 import models.*;
 import play.data.validation.Valid;
@@ -217,6 +219,55 @@ public class Consultas extends Controller {
         c.status = Status.REALIZADA;
         c.save();
         flash.success("Consulta marcada como realizada!");
+        listar(null);
+    }
+    @RestritoA({Perfil.CLIENTE})
+    public static void agendar() {
+        List<Medico> medicos = Medico.findAll();
+        render(medicos);
+    }
+
+    @RestritoA({Perfil.CLIENTE})
+    public static void horariosAjax(Long idMedico, Date data) {
+        List<String> horarios = new ArrayList<String>();
+        if (idMedico != null && data != null) {
+            horarios = Consulta.horariosLivres(idMedico, data);
+        }
+        renderJSON(horarios);
+    }
+
+    @RestritoA({Perfil.CLIENTE})
+    public static void confirmarAgendamento(Long idMedico, Date data, String hora, String obs) {
+        String erro = null;
+
+        Calendar hoje = Calendar.getInstance();
+        hoje.set(Calendar.HOUR_OF_DAY, 0);
+        hoje.set(Calendar.MINUTE, 0);
+        hoje.set(Calendar.SECOND, 0);
+        hoje.set(Calendar.MILLISECOND, 0);
+
+        if (idMedico == null || data == null || hora == null || hora.isEmpty()) {
+            erro = "Escolha o médico, a data e o horário.";
+        } else if (data.before(hoje.getTime())) {
+            erro = "Não é possível agendar consultas em datas passadas.";
+        } else if (!Consulta.horariosLivres(idMedico, data).contains(hora)) {
+            erro = "Este horário não está mais disponível. Escolha outro.";
+        }
+
+        if (erro != null) {
+            List<Medico> medicos = Medico.findAll();
+            renderTemplate("Consultas/agendar.html", medicos, erro);
+        }
+
+        Consulta c = new Consulta();
+        c.cliente = Cliente.findById(Long.parseLong(session.get("usuarioLogado")));
+        c.medico = Medico.findById(idMedico);
+        c.data = data;
+        c.hora = hora;
+        c.obs = obs;
+        c.save();
+
+        flash.success("Consulta agendada com sucesso!");
         listar(null);
     }
 }

@@ -1,0 +1,34 @@
+#{extends 'main.html' /}
+#{set title:'Home' /}
+
+#{set 'moreScripts'}
+<script type="text/javascript">
+$(document).ready(function() {
+    function carregarHorarios() {
+        $("#hora").empty();
+        if ($("#medico").val() == "" || $("#data").val() == "") {
+            $("#hora").append("<option value=''>Escolha o médico e a data</option>");
+            return;
+        }
+        $.ajax({
+            type: "POST",
+            url: "@{Consultas.horariosAjax}",
+            data: { idMedico: $("#medico").val(), data: $("#data").val() },
+            success: function(data) {
+                $("#hora").empty();
+                if (data.length == 0) {
+                    $("#hora").append("<option value=''>Nenhum horário livre neste dia</option>");
+                }
+                $.each(data, function(i, item) {
+                    $("#hora").append("<option value='" + item + "'>" + item + "</option>");
+                });
+            }
+        });
+    }
+
+    $("#medico").change(carregarHorarios);
+    $("#data").change(carregarHorarios);
+    carregarHorarios();
+});
+</script>
+#{/set}

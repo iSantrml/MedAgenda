@@ -34,4 +34,64 @@ public class Clientes extends Controller {
 
         renderJSON(clientesDto);
     }
+    @RestritoA({Perfil.ADMIN, Perfil.ATENDENTE, Perfil.CLIENTE})
+    public static void registros(Long id) {
+        Cliente cliente = buscarCliente(id);
+
+        List<Consulta> proximas = Consulta.find(
+            "cliente = ?1 and status = ?2 order by data, hora",
+            cliente, Status.AGENDADA).fetch();
+
+        List<Consulta> historico = Consulta.find(
+            "cliente = ?1 and status != ?2 order by data desc, hora desc",
+            cliente, Status.AGENDADA).fetch();
+
+        render(cliente, proximas, historico);
+    }
+
+    private static Cliente buscarCliente(Long id) {
+  
+        if (Perfil.CLIENTE.name().equals(session.get("perfilUsuario"))) {
+            id = Long.parseLong(session.get("usuarioLogado"));
+        }
+
+        Cliente cliente = null;
+        if (id != null) {
+            cliente = Cliente.findById(id);
+        }
+        if (cliente == null) {
+            flash.error("Paciente não encontrado.");
+            listar(null);
+        }
+        return cliente;
+    }
+    @RestritoA({Perfil.ADMIN, Perfil.ATENDENTE, Perfil.CLIENTE})
+    public static void editar(Long id) {
+        Cliente cliente = buscarCliente(id);
+        render(cliente);
+    }
+
+    @RestritoA({Perfil.ADMIN, Perfil.ATENDENTE, Perfil.CLIENTE})
+    public static void salvarEdicao(Long id, String nome, String telefone, String senha) {
+        Cliente cliente = buscarCliente(id);
+
+        if (nome == null || nome.trim().isEmpty() || telefone == null || telefone.trim().isEmpty()) {
+            String erro = "Nome e telefone são obrigatórios.";
+            renderTemplate("Clientes/editar.html", cliente, erro);
+        }
+
+        cliente.nome = nome.trim();
+        cliente.telefone = telefone.trim();
+        if (senha != null && !senha.isEmpty()) {
+            cliente.senha = senha;
+        }
+        cliente.save();
+
+        if (cliente.id.toString().equals(session.get("usuarioLogado"))) {
+            session.put("usuarioNome", cliente.nome);
+        }
+
+        flash.success("Dados atualizados com sucesso!");
+        registros(cliente.id);
+    }
 }
