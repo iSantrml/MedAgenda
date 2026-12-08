@@ -4,6 +4,7 @@ import models.Cliente;
 import models.Medico;
 import models.Perfil;
 import models.Usuario;
+import play.libs.Crypto;
 import play.mvc.Controller;
 
 public class Logins extends Controller {
@@ -29,12 +30,14 @@ public class Logins extends Controller {
             form();
         }
 
-        Usuario usuario = Usuario.find("login = ?1 and senha = ?2", credencial, senha).first();
+        String senhaCriptografada = Crypto.passwordHash(senha);
+
+        Usuario usuario = Usuario.find("login = ?1 and senha = ?2", credencial, senhaCriptografada).first();
         if (usuario == null) {
-            usuario = Medico.find("crm = ?1 and senha = ?2", credencial, senha).first();
+            usuario = Medico.find("crm = ?1 and senha = ?2", credencial, senhaCriptografada).first();
         }
         if (usuario == null) {
-            usuario = Cliente.find("cpf = ?1 and senha = ?2", credencial, senha).first();
+            usuario = Cliente.find("cpf = ?1 and senha = ?2", credencial, senhaCriptografada).first();
         }
 
         if (usuario != null) {

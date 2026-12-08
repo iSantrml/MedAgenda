@@ -6,6 +6,7 @@ import java.util.Date;
 import java.util.List;
 import models.*;
 import play.data.validation.Valid;
+import play.libs.Crypto;
 import play.mvc.Controller;
 import play.mvc.With;
 import security.RestritoA;
@@ -128,6 +129,7 @@ public class Consultas extends Controller {
         }
 
         c.perfil = Perfil.CLIENTE;
+        c.senha = Crypto.passwordHash(c.senha);
         c.save();
         flash.success("Paciente cadastrado com sucesso!");
         cadastro();

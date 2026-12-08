@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import dto.ClienteDto;
 import models.*;
+import play.libs.Crypto;
 import play.mvc.Controller;
 import play.mvc.With;
 import security.RestritoA;
@@ -83,7 +84,7 @@ public class Clientes extends Controller {
         cliente.nome = nome.trim();
         cliente.telefone = telefone.trim();
         if (senha != null && !senha.isEmpty()) {
-            cliente.senha = senha;
+            cliente.senha = Crypto.passwordHash(senha);
         }
         cliente.save();
 
