@@ -1,0 +1,83 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --cl-ink: #12303a;
+  --cl-primary: #0b7a85;
+  --cl-primary-dark: #075a63;
+  --cl-primary-soft: #e3f2f3;
+  --cl-bg: #f2f6f7;
+  --cl-line: #dde7ea;
+  --cl-muted: #637a82;
+  --bs-primary: #0b7a85;
+  --bs-primary-rgb: 11, 122, 133;
+  --bs-body-font-family: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --bs-body-color: var(--cl-ink);
+  --bs-border-radius: .6rem;
+}
+
+body { background: var(--cl-bg); color: var(--cl-ink); letter-spacing: -.005em; }
+h1, h2, h3, h4, h5 { letter-spacing: -.02em; }
+.text-primary { color: var(--cl-primary) !important; }
+.text-muted { color: var(--cl-muted) !important; }
+:focus-visible { outline: 3px solid rgba(11, 122, 133, .35); outline-offset: 2px; }
+
+/* Buttons */
+.btn { font-weight: 600; border-radius: .6rem; transition: background-color .15s, box-shadow .15s, color .15s; }
+.btn-primary { --bs-btn-bg: var(--cl-primary); --bs-btn-border-color: var(--cl-primary);
+  --bs-btn-hover-bg: var(--cl-primary-dark); --bs-btn-hover-border-color: var(--cl-primary-dark);
+  --bs-btn-active-bg: var(--cl-primary-dark); --bs-btn-active-border-color: var(--cl-primary-dark); }
+.btn-outline-primary { --bs-btn-color: var(--cl-primary); --bs-btn-border-color: var(--cl-primary);
+  --bs-btn-hover-bg: var(--cl-primary); --bs-btn-hover-border-color: var(--cl-primary);
+  --bs-btn-active-bg: var(--cl-primary-dark); --bs-btn-active-border-color: var(--cl-primary-dark); }
+.btn-check:checked + .btn-outline-primary { background: var(--cl-primary); color: #fff; box-shadow: 0 4px 12px rgba(11, 122, 133, .3); }
+
+/* Hero (page header) */
+.hero {
+  background: linear-gradient(135deg, #0a5961 0%, #0b7a85 60%, #17a0a3 100%);
+  color: #fff; text-align: center; padding: 3.5rem 1rem 6rem; position: relative; overflow: hidden;
+}
+.hero::after { content: ""; position: absolute; width: 380px; height: 380px; right: -120px; top: -160px;
+  border-radius: 50%; border: 60px solid rgba(255, 255, 255, .06); }
+.hero .bi { opacity: .9; }
+.hero .lead { font-size: 1.05rem; opacity: .85; max-width: 36rem; margin-inline: auto; }
+.hero.login-hero { text-align: left; padding: 4rem; align-items: flex-start; }
+.pull-up { margin-top: -3.5rem; position: relative; z-index: 2; }
+
+/* Cards */
+.card-soft { border: 1px solid var(--cl-line); border-radius: 1rem; background: #fff;
+  box-shadow: 0 1px 2px rgba(18, 48, 58, .04), 0 8px 24px -12px rgba(18, 48, 58, .12); }
+.card-soft.lift { transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+.card-soft.lift:hover { transform: translateY(-3px); border-color: #bcd6da;
+  box-shadow: 0 12px 28px -12px rgba(11, 122, 133, .3); }
+.card-header { background: #fff; }
+
+/* Status stripe on consultation cards */
+.borda-agendada, .borda-realizada, .borda-cancelada { border-left: 5px solid; }
+.borda-agendada { border-left-color: var(--cl-primary); }
+.borda-realizada { border-left-color: #2e9e6b; }
+.borda-cancelada { border-left-color: #d6564b; }
+
+/* Avatars, icons, stats */
+.avatar { width: 42px; height: 42px; flex: none; display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 50%; background: var(--cl-primary-soft); color: var(--cl-primary-dark); font-weight: 700; }
+.icon-circle { width: 58px; height: 58px; display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 16px; background: var(--cl-primary-soft); color: var(--cl-primary); font-size: 1.6rem;
+  transition: background-color .18s, color .18s; }
+.lift:hover .icon-circle { background: var(--cl-primary); color: #fff; }
+.stat-number { font-size: 2.6rem; font-weight: 800; line-height: 1; color: var(--cl-primary); }
+
+/* Forms */
+.form-label { font-size: .875rem; }
+.form-control, .form-select, .input-group-text { border-color: var(--cl-line); padding-block: .6rem; }
+.input-group-text { background: var(--cl-bg); color: var(--cl-muted); }
+.form-control:focus, .form-select:focus { border-color: var(--cl-primary); box-shadow: 0 0 0 .2rem rgba(11, 122, 133, .15); }
+.form-control:disabled { background: var(--cl-bg); }
+
+/* Badges and lists */
+.badge { font-weight: 600; padding: .5em .85em; }
+.bg-primary { background-color: var(--cl-primary) !important; }
+.list-group-item { border-color: var(--cl-line); }
+.list-group-item-action:hover { background: var(--cl-primary-soft); }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media (max-width: 991.98px) { .hero { padding-bottom: 5rem; } }

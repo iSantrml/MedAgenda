@@ -3,16 +3,16 @@
 
 <div class="hero">
   <i class="bi bi-clipboard2-check fs-1"></i>
-  <h1 class="fw-bold">Consultas Agendadas</h1>
+  <h1 class="fw-bold">Consultas agendadas</h1>
   <p class="lead mb-0">Acompanhe, edite ou finalize as consultas da clínica</p>
 </div>
 
 <div class="container pull-up mb-5">
 
   #{if session['perfilUsuario'] == 'ADMIN' || session['perfilUsuario'] == 'ATENDENTE'}
-  <div class="card card-soft mb-4">
+  <div class="card card-soft mb-3">
     <div class="card-body d-flex flex-wrap justify-content-between align-items-center gap-3">
-      <a href="@{Consultas.cadastro}" class="text-decoration-none"><i class="bi bi-arrow-left"></i> Voltar ao Menu</a>
+      <a href="@{Consultas.cadastro}" class="text-decoration-none"><i class="bi bi-arrow-left"></i> Voltar ao menu</a>
 
       <form action="@{Consultas.listar}" class="input-group" style="max-width: 400px;">
         <span class="input-group-text"><i class="bi bi-search"></i></span>
@@ -23,13 +23,22 @@
         <button type="submit" class="btn btn-primary">Buscar</button>
       </form>
 
-      <a href="@{Consultas.form}" class="btn btn-primary"><i class="bi bi-plus-lg"></i> Agendar Nova Consulta</a>
+      <a href="@{Consultas.form}" class="btn btn-primary"><i class="bi bi-plus-lg"></i> Agendar nova consulta</a>
+    </div>
+  </div>
+  #{/if}
+
+  #{if session['perfilUsuario'] == 'CLIENTE'}
+  <div class="card card-soft mb-3">
+    <div class="card-body d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <a href="@{Clientes.registros}" class="text-decoration-none"><i class="bi bi-person-lines-fill"></i> Meus registros</a>
+      <a href="@{Consultas.agendar}" class="btn btn-primary"><i class="bi bi-plus-lg"></i> Agendar consulta</a>
     </div>
   </div>
   #{/if}
 
   #{if session['perfilUsuario'] != 'CLIENTE'}
-  <form action="@{Consultas.listar}" method="get" class="mb-4">
+  <form action="@{Consultas.listar}" method="get" class="mb-4 px-1">
     <input type="hidden" name="busca" value="${busca}"/>
     <div class="form-check form-switch">
       <input class="form-check-input" type="checkbox" role="switch" id="mostrarTodas" name="mostrarTodas" value="true" ${mostrarTodas ? 'checked' : ''} onchange="this.form.submit()"/>
@@ -41,25 +50,39 @@
   <div class="row g-4">
   #{list items:consultas, as:'c'}
     <div class="col-lg-6">
-      <div class="card card-soft lift h-100 border-start border-primary border-5">
-        <div class="card-body">
+      <div class="card card-soft lift h-100 borda-${c.status.name().toLowerCase()}">
+        <div class="card-body p-4">
           <div class="d-flex justify-content-between align-items-start mb-3">
-            <h5 class="mb-0"><i class="bi bi-person-circle text-primary"></i> ${c.cliente?.nome}</h5>
-            <span class="badge bg-primary rounded-pill">${c.status}</span>
+            <div class="d-flex align-items-center gap-3">
+              <span class="avatar">${c.cliente?.nome?.substring(0, 1)?.toUpperCase()}</span>
+              <div>
+                <h5 class="mb-0">${c.cliente?.nome}</h5>
+                <small class="text-muted">${c.medico?.nome} · ${c.medico?.especialidade}</small>
+              </div>
+            </div>
+            <span class="badge ${c.status.name() == 'AGENDADA' ? 'bg-primary' : (c.status.name() == 'REALIZADA' ? 'bg-success' : 'bg-danger')} rounded-pill">${c.status}</span>
           </div>
-          <p class="mb-1"><i class="bi bi-person-badge text-primary"></i> ${c.medico?.nome} - ${c.medico?.especialidade}</p>
-          <p class="mb-1"><i class="bi bi-calendar-event text-primary"></i> ${c.data?.format('dd/MM/yyyy')} às ${c.hora}</p>
-          <p class="mb-3"><i class="bi bi-chat-left-text text-primary"></i> ${c.obs}</p>
+
+          <div class="rounded-3 px-3 py-2 mb-3 d-flex align-items-center gap-2" style="background:var(--cl-bg)">
+            <i class="bi bi-calendar-event text-primary"></i>
+            <span class="fw-semibold">${c.data?.format('dd/MM/yyyy')}</span>
+            <span class="text-muted">às</span>
+            <span class="fw-semibold">${c.hora}</span>
+          </div>
+
+          #{if c.obs}
+          <p class="small text-muted mb-3"><i class="bi bi-chat-left-text"></i> ${c.obs}</p>
+          #{/if}
 
           #{if (session['perfilUsuario'] == 'ADMIN' || session['perfilUsuario'] == 'ATENDENTE') && c.status.name() == 'AGENDADA'}
-          <div class="d-flex flex-wrap gap-1">
-            <form action="@{Consultas.remover(c.id)}" method="post" class="d-inline"
-                  onsubmit="return confirm('Deseja realmente cancelar esta consulta?');">
-              <button type="submit" class="btn btn-sm btn-outline-danger">Cancelar</button>
-            </form>
-            <a href="@{Consultas.editar(c.id)}" class="btn btn-sm btn-outline-secondary">Editar</a>
+          <div class="d-flex flex-wrap gap-2 pt-3 border-top">
             <form action="@{Consultas.realizar(c.id)}" method="post" class="d-inline">
-              <button type="submit" class="btn btn-sm btn-outline-success">Marcar como Realizado</button>
+              <button type="submit" class="btn btn-sm btn-success"><i class="bi bi-check2"></i> Marcar como realizada</button>
+            </form>
+            <a href="@{Consultas.editar(c.id)}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil"></i> Editar</a>
+            <form action="@{Consultas.remover(c.id)}" method="post" class="d-inline ms-auto"
+                  onsubmit="return confirm('Deseja realmente cancelar esta consulta?');">
+              <button type="submit" class="btn btn-sm btn-outline-danger"><i class="bi bi-x-lg"></i> Cancelar</button>
             </form>
           </div>
           #{/if}
@@ -71,7 +94,7 @@
     <div class="col-12">
       <div class="card card-soft"><div class="card-body text-center text-muted py-5">
         <i class="bi bi-calendar-x fs-1"></i>
-        <p class="mt-2 mb-0">Nenhuma consulta agendada!</p>
+        <p class="mt-2 mb-0">Nenhuma consulta agendada.</p>
       </div></div>
     </div>
   #{/else}

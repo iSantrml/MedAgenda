@@ -5,7 +5,7 @@
 /test-result/
 /precompiled/
 /data/
-
+/db/h2/
 
 # Arquivos do Eclipse
 .classpath

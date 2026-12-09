@@ -3,47 +3,73 @@
 
 <div class="row g-0 min-vh-100">
 
-  <div class="col-lg-6 hero d-none d-lg-flex flex-column justify-content-center">
-    <i class="bi bi-heart-pulse" style="font-size:4rem"></i>
+  <div class="col-lg-6 hero login-hero d-none d-lg-flex flex-column justify-content-center">
+    <span class="icon-circle mb-4" style="background:rgba(255,255,255,.15);color:#fff"><i class="bi bi-heart-pulse"></i></span>
     <h1 class="fw-bold display-5">Clínica</h1>
     <p class="lead">Gerencie consultas e pacientes de forma simples</p>
+    <ul class="list-unstyled mt-4 mb-0 small">
+      <li class="mb-2"><i class="bi bi-check2-circle me-2"></i>Agendamento com horários livres em tempo real</li>
+      <li class="mb-2"><i class="bi bi-check2-circle me-2"></i>Histórico completo de cada paciente</li>
+      <li><i class="bi bi-check2-circle me-2"></i>Agenda por médico</li>
+    </ul>
   </div>
 
   <div class="col-lg-6 d-flex align-items-center justify-content-center p-4">
-    <div class="w-100" style="max-width:400px">
-      <h2 class="fw-bold">Acesso ao Sistema</h2>
-      <p class="text-muted">Entre com seus dados para acessar a clínica</p>
+    <div class="w-100" style="max-width:420px">
+      <div class="text-center text-lg-start mb-4">
+        <span class="icon-circle d-lg-none mb-3"><i class="bi bi-heart-pulse"></i></span>
+        <h2 class="fw-bold mb-1">Acesso ao sistema</h2>
+        <p class="text-muted mb-0">Entre com seus dados para acessar a clínica</p>
+      </div>
 
       #{if flash.error}
       <div class="alert alert-danger alert-dismissible fade show" role="alert">
         <i class="bi bi-exclamation-triangle-fill"></i> ${flash.error}
-        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fechar"></button>
       </div>
       #{/if}
       #{if flash.success}
       <div class="alert alert-success alert-dismissible fade show" role="alert">
         <i class="bi bi-check-circle-fill"></i> ${flash.success}
-        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fechar"></button>
       </div>
       #{/if}
 
       <div class="card card-soft">
-        <div class="card-body p-4">
+        <div class="card-body p-4 p-md-5">
           <form action="@{Logins.logar}" method="post">
+
             <div class="mb-3">
-              <label class="form-label fw-semibold">Login / CRM / CPF</label>
+              <label class="form-label fw-semibold" for="perfil">Quem está fazendo o login?</label>
               <div class="input-group">
-                <span class="input-group-text"><i class="bi bi-person"></i></span>
-                <input type="text" class="form-control" name="login" value="${flash.login}" placeholder="Digite seu login, CRM ou CPF" required />
+                <span class="input-group-text"><i class="bi bi-person-badge"></i></span>
+                <select class="form-select" id="perfil" name="perfil" required>
+                  <option value="" ${flash.perfil ? '' : 'selected'} disabled>Selecione...</option>
+                  <option value="CLIENTE" ${flash.perfil == 'CLIENTE' ? 'selected' : ''}>Cliente</option>
+                  <option value="MEDICO" ${flash.perfil == 'MEDICO' ? 'selected' : ''}>Médico</option>
+                  <option value="ATENDENTE" ${flash.perfil == 'ATENDENTE' ? 'selected' : ''}>Atendente</option>
+                  <option value="ADMIN" ${flash.perfil == 'ADMIN' ? 'selected' : ''}>Administrador</option>
+                </select>
               </div>
             </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-semibold" for="login" id="labelLogin">Login</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-person" id="iconeLogin"></i></span>
+                <input type="text" class="form-control" id="login" name="login" value="${flash.login}"
+                       placeholder="Selecione primeiro quem está fazendo o login" autocomplete="username" required disabled />
+              </div>
+            </div>
+
             <div class="mb-4">
-              <label class="form-label fw-semibold">Senha</label>
+              <label class="form-label fw-semibold" for="senha">Senha</label>
               <div class="input-group">
                 <span class="input-group-text"><i class="bi bi-lock"></i></span>
-                <input type="password" class="form-control" name="senha" placeholder="Digite sua senha" required />
+                <input type="password" class="form-control" id="senha" name="senha" placeholder="Digite sua senha" autocomplete="current-password" required />
               </div>
             </div>
+
             <div class="d-grid">
               <button type="submit" class="btn btn-primary btn-lg">Entrar</button>
             </div>
@@ -54,3 +80,39 @@
   </div>
 
 </div>
+
+#{set 'moreScripts'}
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', function () {
+    var campos = {
+        CLIENTE:   { label: 'CPF',   placeholder: 'Digite seu CPF',                   icone: 'bi-card-text',    modo: 'numeric' },
+        MEDICO:    { label: 'CRM',   placeholder: 'Digite seu CRM',                   icone: 'bi-hospital',     modo: 'text' },
+        ATENDENTE: { label: 'Login', placeholder: 'Digite seu login de atendente',    icone: 'bi-person',       modo: 'text' },
+        ADMIN:     { label: 'Login', placeholder: 'Digite seu login de administrador', icone: 'bi-shield-lock', modo: 'text' }
+    };
+
+    var perfil = document.getElementById('perfil');
+    var login  = document.getElementById('login');
+    var label  = document.getElementById('labelLogin');
+    var icone  = document.getElementById('iconeLogin');
+
+    function atualizar() {
+        var c = campos[perfil.value];
+        if (!c) { return; }
+        label.textContent = c.label;
+        login.placeholder = c.placeholder;
+        login.setAttribute('inputmode', c.modo);
+        icone.className = 'bi ' + c.icone;
+        login.disabled = false;
+    }
+
+    perfil.addEventListener('change', function () {
+        login.value = '';
+        atualizar();
+        login.focus();
+    });
+
+    atualizar(); // mantém o estado se a página voltar com um perfil já escolhido
+});
+</script>
+#{/set}

@@ -10,46 +10,60 @@
 <div class="container pull-up mb-5">
 
   <div class="row g-4 mb-5">
-    <div class="col-md-4">
+    <div class="col-md-6 col-lg-3">
       <a href="@{Consultas.form}" class="text-decoration-none">
-        <div class="card card-soft lift text-center h-100"><div class="card-body p-4">
+        <div class="card card-soft lift h-100"><div class="card-body p-4">
           <span class="icon-circle mb-3"><i class="bi bi-calendar-plus"></i></span>
-          <h5 class="fw-bold text-dark">Marcar Nova Consulta</h5>
+          <h5 class="fw-bold text-dark">Marcar nova consulta</h5>
           <p class="text-muted small mb-0">Agende um horário com o médico</p>
         </div></div>
       </a>
     </div>
-    <div class="col-md-4">
+    <div class="col-md-6 col-lg-3">
       <a href="@{Consultas.listar}" class="text-decoration-none">
-        <div class="card card-soft lift text-center h-100"><div class="card-body p-4">
+        <div class="card card-soft lift h-100"><div class="card-body p-4">
           <span class="icon-circle mb-3"><i class="bi bi-clipboard2-check"></i></span>
-          <h5 class="fw-bold text-dark">Ver Consultas Cadastradas</h5>
+          <h5 class="fw-bold text-dark">Ver consultas</h5>
           <p class="text-muted small mb-0">Acompanhe, edite ou finalize</p>
         </div></div>
       </a>
     </div>
-    <div class="col-md-4">
+    <div class="col-md-6 col-lg-3">
       <a href="@{Consultas.formCliente}" class="text-decoration-none">
-        <div class="card card-soft lift text-center h-100"><div class="card-body p-4">
+        <div class="card card-soft lift h-100"><div class="card-body p-4">
           <span class="icon-circle mb-3"><i class="bi bi-person-plus"></i></span>
-          <h5 class="fw-bold text-dark">Cadastrar Paciente</h5>
+          <h5 class="fw-bold text-dark">Cadastrar paciente</h5>
           <p class="text-muted small mb-0">Registre um novo paciente</p>
+        </div></div>
+      </a>
+    </div>
+    <div class="col-md-6 col-lg-3">
+      <a href="@{Clientes.listar}" class="text-decoration-none">
+        <div class="card card-soft lift h-100"><div class="card-body p-4">
+          <span class="icon-circle mb-3"><i class="bi bi-people"></i></span>
+          <h5 class="fw-bold text-dark">Pacientes</h5>
+          <p class="text-muted small mb-0">Busque, veja registros ou edite</p>
         </div></div>
       </a>
     </div>
   </div>
 
   <div class="card card-soft">
-    <div class="card-header bg-white border-0 pt-4 px-4">
-      <h4 class="mb-0"><i class="bi bi-journal-medical text-primary"></i> Agenda Médica</h4>
+    <div class="card-header border-0 pt-4 px-4 d-flex justify-content-between align-items-end">
+      <div>
+        <h4 class="mb-1"><i class="bi bi-journal-medical text-primary"></i> Agenda médica</h4>
+        <small class="text-muted">Clique em um médico para ver os horários marcados</small>
+      </div>
+      <span class="text-muted small">${medicos.size()} médicos</span>
     </div>
-    <ul class="list-group list-group-flush rounded-bottom-4">
+    <ul class="list-group list-group-flush rounded-bottom-4 mt-3">
       #{list items: medicos, as: 'medico'}
-      <li class="list-group-item d-flex justify-content-between align-items-center px-4 py-3">
-        <a href="@{Consultas.agendaMedica(medico.id)}" class="text-decoration-none stretched-link">
-          <i class="bi bi-person-badge"></i> ${medico.nome}
-        </a>
-        <span class="badge bg-primary rounded-pill">${medico.especialidade}</span>
+      <li class="list-group-item list-group-item-action d-flex justify-content-between align-items-center px-4 py-3">
+        <div class="d-flex align-items-center gap-3">
+          <span class="avatar"><i class="bi bi-person-badge"></i></span>
+          <a href="@{Consultas.agendaMedica(medico.id)}" class="text-decoration-none text-dark fw-semibold stretched-link">${medico.nome}</a>
+        </div>
+        <span class="badge text-bg-light border rounded-pill text-primary">${medico.especialidade}</span>
       </li>
       #{/list}
     </ul>
