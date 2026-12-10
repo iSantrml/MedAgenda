@@ -12,75 +12,65 @@
   <div class="card card-soft mb-4">
     <div class="card-body d-flex flex-wrap justify-content-between align-items-center gap-3">
       #{if session['perfilUsuario'] == 'CLIENTE'}
-        <a href="@{Consultas.listar}" class="text-decoration-none"><i class="bi bi-arrow-left"></i> Voltar às consultas</a>
-        <a href="@{Consultas.agendar}" class="btn btn-primary"><i class="bi bi-plus-lg"></i> Agendar Consulta</a>
+      <a href="@{Consultas.listar}" class="text-decoration-none"><i class="bi bi-arrow-left"></i> Minhas Consultas</a>
       #{/if}
       #{else}
-        <a href="@{Clientes.listar}" class="text-decoration-none"><i class="bi bi-arrow-left"></i> Voltar aos pacientes</a>
+      <a href="@{Clientes.listar}" class="text-decoration-none"><i class="bi bi-arrow-left"></i> Voltar aos Pacientes</a>
       #{/else}
-      <a href="@{Clientes.editar(cliente.id)}" class="btn btn-outline-primary"><i class="bi bi-pencil"></i> Editar dados</a>
+      <a href="@{Clientes.editar(cliente.id)}" class="btn btn-primary"><i class="bi bi-pencil"></i> Editar informações</a>
     </div>
   </div>
 
-  <div class="row g-4 mb-4">
-    <div class="col-6">
-      <div class="card card-soft text-center h-100"><div class="card-body py-4">
-        <div class="stat-number">${proximas.size()}</div>
-        <div class="text-muted">Consultas agendadas</div>
+  <h4 class="fw-bold mb-3"><i class="bi bi-calendar-check text-primary"></i> Próximas consultas</h4>
+  <div class="row g-4 mb-5">
+  #{list items:proximas, as:'c'}
+    <div class="col-lg-6">
+      <div class="card card-soft h-100 border-start border-primary border-5">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-start mb-2">
+            <h5 class="mb-0"><i class="bi bi-person-badge text-primary"></i> ${c.medico?.nome}</h5>
+            <span class="badge bg-primary rounded-pill">${c.status}</span>
+          </div>
+          <p class="mb-1">${c.medico?.especialidade}</p>
+          <p class="mb-1"><i class="bi bi-calendar-event text-primary"></i> ${c.data?.format('dd/MM/yyyy')} às ${c.hora}</p>
+          <p class="mb-0"><i class="bi bi-chat-left-text text-primary"></i> ${c.obs}</p>
+        </div>
+      </div>
+    </div>
+  #{/list}
+  #{else}
+    <div class="col-12">
+      <div class="card card-soft"><div class="card-body text-center text-muted py-4">
+        Nenhuma consulta agendada.
       </div></div>
     </div>
-    <div class="col-6">
-      <div class="card card-soft text-center h-100"><div class="card-body py-4">
-        <div class="stat-number">${historico.size()}</div>
-        <div class="text-muted">No histórico</div>
+  #{/else}
+  </div>
+
+  <h4 class="fw-bold mb-3"><i class="bi bi-clock-history text-primary"></i> Histórico</h4>
+  <div class="row g-4">
+  #{list items:historico, as:'c'}
+    <div class="col-lg-6">
+      <div class="card card-soft h-100 border-start border-secondary border-5">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-start mb-2">
+            <h5 class="mb-0"><i class="bi bi-person-badge text-secondary"></i> ${c.medico?.nome}</h5>
+            <span class="badge ${c.status.name() == 'REALIZADA' ? 'bg-success' : 'bg-danger'} rounded-pill">${c.status}</span>
+          </div>
+          <p class="mb-1">${c.medico?.especialidade}</p>
+          <p class="mb-1"><i class="bi bi-calendar-event"></i> ${c.data?.format('dd/MM/yyyy')} às ${c.hora}</p>
+          <p class="mb-0"><i class="bi bi-chat-left-text"></i> ${c.obs}</p>
+        </div>
+      </div>
+    </div>
+  #{/list}
+  #{else}
+    <div class="col-12">
+      <div class="card card-soft"><div class="card-body text-center text-muted py-4">
+        Nenhuma consulta realizada ou cancelada.
       </div></div>
     </div>
-  </div>
-
-  <div class="card card-soft mb-4">
-    <div class="card-header bg-white border-0 pt-4 px-4">
-      <h4 class="mb-0"><i class="bi bi-calendar-check text-primary"></i> Próximas consultas</h4>
-    </div>
-    <ul class="list-group list-group-flush rounded-bottom-4">
-      #{list items: proximas, as: 'c'}
-      <li class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2 px-4 py-3">
-        <div class="d-flex align-items-center gap-3">
-          <span class="avatar"><i class="bi bi-calendar-event"></i></span>
-          <div>
-            <div class="fw-semibold">${c.data?.format('dd/MM/yyyy')} às ${c.hora}</div>
-            <small class="text-muted">${c.medico?.nome} - ${c.medico?.especialidade}</small>
-          </div>
-        </div>
-        <span class="badge bg-primary rounded-pill">${c.status}</span>
-      </li>
-      #{/list}
-      #{else}
-      <li class="list-group-item text-center text-muted px-4 py-4">Nenhuma consulta agendada.</li>
-      #{/else}
-    </ul>
-  </div>
-
-  <div class="card card-soft">
-    <div class="card-header bg-white border-0 pt-4 px-4">
-      <h4 class="mb-0"><i class="bi bi-clock-history text-primary"></i> Histórico</h4>
-    </div>
-    <ul class="list-group list-group-flush rounded-bottom-4">
-      #{list items: historico, as: 'c'}
-      <li class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2 px-4 py-3">
-        <div class="d-flex align-items-center gap-3">
-          <span class="avatar"><i class="bi bi-calendar-event"></i></span>
-          <div>
-            <div class="fw-semibold">${c.data?.format('dd/MM/yyyy')} às ${c.hora}</div>
-            <small class="text-muted">${c.medico?.nome} - ${c.medico?.especialidade}</small>
-          </div>
-        </div>
-        <span class="badge ${c.status.name() == 'REALIZADA' ? 'bg-success' : 'bg-danger'} rounded-pill">${c.status}</span>
-      </li>
-      #{/list}
-      #{else}
-      <li class="list-group-item text-center text-muted px-4 py-4">Nenhum registro no histórico.</li>
-      #{/else}
-    </ul>
+  #{/else}
   </div>
 
 </div>

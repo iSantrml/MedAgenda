@@ -1,6 +1,79 @@
 #{extends 'main.html' /}
-#{set title:'Home' /}
-
+#{set title:'Agendar Consulta' /}
+ 
+<div class="hero">
+  <i class="bi bi-calendar-plus fs-1"></i>
+  <h1 class="fw-bold">Agendar Consulta</h1>
+  <p class="lead mb-0">Escolha o médico, a data e um dos horários livres</p>
+</div>
+ 
+<div class="container pull-up mb-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-7">
+ 
+      <div class="mb-3">
+        <a href="@{Consultas.listar}" class="text-white text-decoration-none"><i class="bi bi-arrow-left"></i> Minhas Consultas</a>
+      </div>
+ 
+      #{if erro}
+      <div class="alert alert-danger">${erro}</div>
+      #{/if}
+ 
+      <div class="card card-soft">
+        <div class="card-body p-4">
+          <form action="@{Consultas.confirmarAgendamento}" method="post">
+ 
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Médico Especialista</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-person-badge"></i></span>
+                <select class="form-select" id="medico" name="idMedico" required>
+                  <option value="">Selecione o médico...</option>
+                  #{list items: medicos, as: 'medico'}
+                  <option value="${medico.id}">${medico.nome} (${medico.especialidade})</option>
+                  #{/list}
+                </select>
+              </div>
+            </div>
+ 
+            <div class="row">
+              <div class="col-md-6">
+                <div class="mb-3">
+                  <label class="form-label fw-semibold">Data da Consulta</label>
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-calendar-event"></i></span>
+                    <input type="date" class="form-control" id="data" name="data" required/>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="mb-3">
+                  <label class="form-label fw-semibold">Horário</label>
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-clock"></i></span>
+                    <select class="form-select" id="hora" name="hora" required>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+ 
+            <div class="mb-4">
+              <label class="form-label fw-semibold">Observações</label>
+              <textarea class="form-control" name="obs" rows="3"></textarea>
+            </div>
+ 
+            <div class="d-grid">
+              <button type="submit" class="btn btn-primary btn-lg">Confirmar Agendamento</button>
+            </div>
+          </form>
+        </div>
+      </div>
+ 
+    </div>
+  </div>
+</div>
+ 
 #{set 'moreScripts'}
 <script type="text/javascript">
 $(document).ready(function() {
@@ -25,10 +98,11 @@ $(document).ready(function() {
             }
         });
     }
-
+ 
     $("#medico").change(carregarHorarios);
     $("#data").change(carregarHorarios);
     carregarHorarios();
 });
 </script>
 #{/set}
+ 

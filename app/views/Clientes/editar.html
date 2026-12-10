@@ -1,68 +1,71 @@
 #{extends 'main.html' /}
 #{set title:'Editar Paciente' /}
-
+ 
 <div class="hero">
   <i class="bi bi-pencil-square fs-1"></i>
-  <h1 class="fw-bold">Editar Dados</h1>
-  <p class="lead mb-0">Atualize o nome, o telefone ou a senha</p>
+  <h1 class="fw-bold">Editar Informações</h1>
+  <p class="lead mb-0">Atualize os dados do paciente</p>
 </div>
-
+ 
 <div class="container pull-up mb-5">
   <div class="row justify-content-center">
     <div class="col-lg-6">
-
+ 
       <div class="mb-3">
         <a href="@{Clientes.registros(cliente.id)}" class="text-white text-decoration-none"><i class="bi bi-arrow-left"></i> Voltar aos registros</a>
       </div>
-
+ 
       #{if erro}
       <div class="alert alert-danger">${erro}</div>
       #{/if}
-
+ 
       <div class="card card-soft">
         <div class="card-body p-4">
           <form action="@{Clientes.salvarEdicao}" method="post">
             <input type="hidden" name="id" value="${cliente.id}"/>
-
+ 
             <div class="mb-3">
-              <label class="form-label fw-semibold" for="nome">Nome</label>
+              <label class="form-label fw-semibold">Nome</label>
               <div class="input-group">
                 <span class="input-group-text"><i class="bi bi-person"></i></span>
-                <input type="text" class="form-control" id="nome" name="nome" value="${cliente.nome}" required/>
+                <input type="text" class="form-control" name="nome" value="${cliente.nome}" required/>
               </div>
             </div>
-
+ 
             <div class="mb-3">
-              <label class="form-label fw-semibold" for="cpf">CPF</label>
+              <label class="form-label fw-semibold">CPF</label>
               <div class="input-group">
                 <span class="input-group-text"><i class="bi bi-card-text"></i></span>
-                <input type="text" class="form-control" id="cpf" value="${cliente.cpf}" disabled/>
+                <input type="text" class="form-control" value="${cliente.cpf}" disabled/>
               </div>
+              <div class="form-text">O CPF é o login do paciente e não pode ser alterado.</div>
             </div>
-
+ 
             <div class="mb-3">
-              <label class="form-label fw-semibold" for="telefone">Telefone</label>
+              <label class="form-label fw-semibold">Telefone</label>
               <div class="input-group">
                 <span class="input-group-text"><i class="bi bi-telephone"></i></span>
-                <input type="text" class="form-control" id="telefone" name="telefone" value="${cliente.telefone}" required/>
+                <input type="text" class="form-control" name="telefone" value="${cliente.telefone}" placeholder="Ex: (84) 90000-0000" required/>
               </div>
             </div>
-
+ 
             <div class="mb-4">
-              <label class="form-label fw-semibold" for="senha">Nova senha</label>
+              <label class="form-label fw-semibold">Nova senha</label>
               <div class="input-group">
                 <span class="input-group-text"><i class="bi bi-lock"></i></span>
-                <input type="password" class="form-control" id="senha" name="senha" placeholder="Deixe em branco para manter a atual"/>
+                <input type="password" class="form-control" name="senha"/>
               </div>
+              <div class="form-text">Deixe em branco para manter a senha atual.</div>
             </div>
-
+ 
             <div class="d-grid">
-              <button type="submit" class="btn btn-primary btn-lg"><i class="bi bi-check-circle"></i> Salvar Alterações</button>
+              <button type="submit" class="btn btn-primary btn-lg">Salvar alterações</button>
             </div>
           </form>
         </div>
       </div>
-
+ 
     </div>
   </div>
 </div>
+ 
